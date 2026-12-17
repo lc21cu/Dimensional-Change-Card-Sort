@@ -63,16 +63,6 @@ The child (or caregiver holding the keyboard for the child) presses a key to say
 | **Shape game** (pre-switch) | match the **object** | **A** key (left) | **L** key (right) |
 | **Color game** (post-switch) | match the **color** | **L** key (right) | **A** key (left) |
 
-### Trial sequence
-
-```mermaid
-flowchart LR
-    A["Sorting cards only<br/>1.0 s"] --> B["Target card appears<br/>response window up to 10 s<br/>(RT recorded)"]
-    B --> C["Card moves to the chosen card<br/>about 0.5 s<br/>(practice: + 'Well done!' / 'Oops!')"]
-    C --> D["Blank screen<br/>0.5 s"]
-    D --> A
-```
-
 | Step | What is on screen | Duration |
 |---|---|---|
 | 1. Pre-stimulus | The two sorting cards only. There is no separate fixation cross: this fixed interval plays that role. | 1.0 s |

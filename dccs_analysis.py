@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 LEFT_KEY = "a"
 RIGHT_KEY = "l"
 MAX_RT = 10
-USE_FILE = ""  #To analyse a particular file, write its path here, e.g. USE_FILE = "sample/dccs_practice_data.csv". Leave it empty ("") to use the task's own data.
+USE_FILE = "sample/dccs_practice_data.csv" #To analyse a particular file, write its path here, e.g. USE_FILE = "sample/dccs_practice_data.csv". Leave it empty ("") to use the task's generated data.
 MERGED_FILE = os.path.join("merged_data", "dccs_data.csv")
 SESSION_FILES = os.path.join("data", "dccs_*.csv")
 
@@ -47,7 +47,6 @@ def read_files(paths): #Read one or more task files into one table
             table["source_file"] = os.path.basename(path)
         tables.append(table)
     return pd.concat(tables, ignore_index=True)
-
 
 if USE_FILE:
     if not os.path.isfile(USE_FILE):
@@ -139,8 +138,6 @@ child_df = (cleaned_df.groupby("sid")
        .join(rt.add_prefix("rt_")))
 child_df["pass_post"] = child_df["acc_post"] >= PASS_CUTOFF
 child_df["switch_cost_s"] = child_df["rt_post"] - child_df["rt_pre"]
-for col in ["acc_post", "switch_cost_s"]:
-    child_df[col + "_z"] = (child_df[col] - child_df[col].mean()) / child_df[col].std()
 print(child_df.round(2).head(10).to_string())
 
 #figures
@@ -158,7 +155,7 @@ def save(fig, name):
 # Figure 1: accuracy by trial, before vs after the switch, for each age group
 acc_trial = (cleaned_df[cleaned_df["trial"] <= MAX_PLOT_TRIAL]
              .groupby(["phase", "age_group", "trial"], observed=True)["correct"].mean().reset_index())
-fig, axes = plt.subplots(1, 2, figsize=(10, 3.8), sharey=True)
+fig, axes = plt.subplots(1, 2, figsize=(10, 4), sharey=True)
 for ax, phase, title in zip(axes, ["pre", "post"], ["Before the switch", "After the switch"]):
     for label, color in zip(AGE_LABELS, colors):
         d = acc_trial[(acc_trial["phase"] == phase) & (acc_trial["age_group"] == label)]
@@ -176,7 +173,7 @@ save(fig, "fig1_accuracy_by_trial.png")
 # Figure 2: percentage of children who pass the post-switch phase, by age group
 pass_rate = child_df.groupby("age_group", observed=True)["pass_post"].agg(["mean", "count"]).reset_index()
 pass_rate["percent"] = pass_rate["mean"] * 100
-fig, ax = plt.subplots(figsize=(5, 4.5))
+fig, ax = plt.subplots(figsize=(8, 4))
 ax.bar(pass_rate["age_group"].astype(str), pass_rate["percent"], color="tab:blue")
 for i, r in pass_rate.iterrows():
     ax.text(i, r["percent"] + 2, f"{r['percent']:.0f}%\nn = {int(r['count'])}", ha="center")
@@ -196,7 +193,7 @@ trials["n"] = trials.groupby("sid").cumcount() + 1 # trial number across the who
 children_by_age = trials.drop_duplicates("sid")
 picked = [children_by_age.loc[children_by_age["age_months"].idxmin(), "sid"],
           children_by_age.loc[children_by_age["age_months"].idxmax(), "sid"]]
-fig, axes = plt.subplots(2, 1, sharex=True, figsize=(8, 4))
+fig, axes = plt.subplots(2, 1, sharex=True, figsize=(8, 4.5))
 for ax, sid, name in zip(axes, picked, ["Youngest", "Oldest"]):
     d = trials[trials["sid"] == sid]
     ax.scatter(d["n"], d["correct"], s=60, c=np.where(d["correct"] == 1, "tab:blue", "tab:orange"))
@@ -207,13 +204,13 @@ for ax, sid, name in zip(axes, picked, ["Youngest", "Oldest"]):
     ax.set_title(f"{name} child: {sid}, {d['age'].iloc[0]}")
 axes[1].set_xlabel("Trial (practice excluded)")
 fig.suptitle("Trial-by-trial responses of the youngest and the oldest child")
-fig.text(0.5, -0.02, "blue = correct, orange = incorrect, dashed line = rule switch", ha="center")
-fig.tight_layout(rect=[0, 0, 1, 0.94])
+fig.text(0.5, 0.01, "blue = correct, orange = incorrect, dashed line = rule switch", ha="center")
+fig.tight_layout(rect=[0, 0.05, 1, 0.94])
 save(fig, "fig3_youngest_vs_oldest.png")
 
 # Figure 4: switch cost against age (one dot per child). Children with no correct post-switch trial have no RT
 sc = child_df.dropna(subset=["age_months", "switch_cost_s"])
-fig, ax = plt.subplots(figsize=(6, 4.5))
+fig, ax = plt.subplots(figsize=(6, 4))
 ax.scatter(sc["age_months"], sc["switch_cost_s"], alpha=0.6)
 if len(sc) > 2:
     slope, intercept = np.polyfit(sc["age_months"], sc["switch_cost_s"], 1)

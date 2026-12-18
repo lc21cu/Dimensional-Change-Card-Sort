@@ -112,7 +112,7 @@ data_rows = []
 caregiver_answers = {}
 
 win = visual.Window(size=(1500, 900),fullscr=False, color='white', title="Dimensional Changing Card Sort Task", units='pix') 
-message = visual.TextStim(win, text='', color='black', height=60, wrapWidth=800)
+message = visual.TextStim(win, text='', color='black', height=35, wrapWidth=800)
 
 # MAKING THE CARDS
 def make_card(color, obj): #Picture card. If the image file is missing, it will show the object's name in its color
@@ -219,7 +219,8 @@ def run_trial(trial, block, feedback):
         message.text = 'Well done!' if correct else 'Oops!'
         message.color = 'green' if correct else 'red'
         message.pos = (0, -250)
-        fly(card, trial['correct_key'],text=message)       # practice: card goes to the correct place
+        fly(card, trial['correct_key'],text=message) # practice: card goes to the CORRECT place
+        core.wait(1.5)
         message.color, message.pos = 'black', (0, 0)
     elif key is not None:
         fly(card, key)   # real game: card goes where the child chose
@@ -251,8 +252,7 @@ def step_1_welcome():
               'Press ' + LEFT_KEY.upper() + ' for the LEFT card and '
               + RIGHT_KEY.upper() + ' for the RIGHT card.\n\nPress SPACE to begin.')
 
-def step_2_practice():
-    """Shape game with feedback, until 2 correct in a row (max 10 trials)."""
+def step_2_practice(): #shape game with feedback, until 2 correct in a row (max 10 trials)
     show_text('Shape game!\n\nPut each card with the SAME OBJECT.\n\nPress SPACE.')
     in_a_row = 0
     for trial in make_trials('shape', 10):
@@ -264,13 +264,11 @@ def step_2_practice():
             break
 
 def step_3_shape_game():
-    """Shape game, no feedback."""
     show_text('Now for real!\n\nGo as fast as you can.\n\nPress SPACE to begin.')
     for trial in make_trials('shape', N_TRIALS):
         run_trial(trial, 'shape', feedback=False)
 
 def step_4_color_game():
-    """Switch to the color game, no feedback."""
     show_text('Well done!\n\nNow we play the COLOR game.\n\n'
               'Put each card with the SAME COLOR.\n\nPress SPACE to begin.')
     for trial in make_trials('color', N_TRIALS):

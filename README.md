@@ -317,7 +317,14 @@ dccs-project/
 
 ## References
 
-- Doebel, S., & Zelazo, P. D. (2015). A meta-analysis of the Dimensional Change Card Sort: Implications for developmental theories and the measurement of executive function in children. *Developmental Review, 38*, 241–268. https://doi.org/10.1016/j.dr.2015.09.001
-- Frye, D., Zelazo, P. D., & Palfai, T. (1995). Theory of mind and rule-based reasoning. *Cognitive Development, 10*(4), 483–527.
-- Zelazo, P. D. (2006). The Dimensional Change Card Sort (DCCS): A method of assessing executive function in children. *Nature Protocols, 1*(1), 297–301. https://doi.org/10.1038/nprot.2006.46
+-Doebel, S., & Zelazo, P. D. (2015). A meta-analysis of the Dimensional Change Card Sort: Implications for developmental theories and the measurement of executive function in children. *Developmental Review, 38*, 241–268. https://doi.org/10.1016/j.dr.2015.09.001
 
+-Ezekiel, F., Bosma, R., & Morton, J. B. (2013). Dimensional Change Card Sort performance associated with age-related differences in functional
+connectivity of lateral prefrontal cortex. *Developmental Cognitive Neuroscience, 5*, 40–50. https://doi.org/10.1016/j.dcn.2012.12.001
+
+-Frye, D., Zelazo, P. D., & Palfai, T. (1995). Theory of mind and rule-based reasoning. *Cognitive Development, 10*(4), 483–527. http://doi.org/10.1016/0885-2014(95)90024-1
+
+-Towse, J. N., Redbond, J., Houston-Price, C. M. T., & Cook, S. (2000). Understanding the Dimensional Change Card Sort: Perspectives from task
+success and failure. *Cognitive Development, 15*, 347–365. https://doi.org/10.1016/S0885-2014(00)00021-6
+
+-Zelazo, P. D. (2006). The Dimensional Change Card Sort (DCCS): A method of assessing executive function in children. *Nature Protocols, 1*(1), 297–301.             https://doi.org/10.1038/nprot.2006.46

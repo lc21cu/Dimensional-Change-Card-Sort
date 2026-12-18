@@ -22,7 +22,7 @@ LEFT_KEY = 'a'
 RIGHT_KEY = 'l'
 
 # Block name -> phase label saved in the data. The shape game comes first, then the color game (the switch).
-# The analysis compares pre vs post, so the task labels every trial with its phase.
+# The analysis compares pre vs post, so the task labels every trial with its phase. This is added to enable a later experiment to change the order of the blocks. 
 PHASE = {'practice': 'practice', 'shape': 'pre', 'color': 'post'}
 
 kb=keyboard.Keyboard()
@@ -111,11 +111,11 @@ data_file = os.path.join('data', f"dccs_{sid}_{timestamp}.csv")
 data_rows = []
 caregiver_answers = {}
 
-win = visual.Window(size=(1500, 900), color='white', units='pix')
-message = visual.TextStim(win, text='', color='blue', height=32, wrapWidth=800)
+win = visual.Window(size=(1500, 900),fullscr=False, color='white', title="Dimensional Changing Card Sort Task", units='pix') 
+message = visual.TextStim(win, text='', color='black', height=60, wrapWidth=800)
 
 # MAKING THE CARDS
-def make_card(color, obj): #Picture card. If the image file is missing, show the object's name in its color
+def make_card(color, obj): #Picture card. If the image file is missing, it will show the object's name in its color
     path = os.path.join(IMAGE_FOLDER, color + '_' + obj + '.png')
     if os.path.exists(path):
         return visual.ImageStim(win, image=path, size=CARD_SIZE)
@@ -124,8 +124,8 @@ def make_card(color, obj): #Picture card. If the image file is missing, show the
 # The two sorting cards at the top of the screen
 left_card = make_card(COLORS[0], OBJECTS[0])
 right_card = make_card(COLORS[1], OBJECTS[1])
-left_card.pos = (-200, 150)
-right_card.pos = (200, 150)
+left_card.pos = (-250, 150)
+right_card.pos = (250, 150)
 
 # The target cards will appear at the bottom
 # Each target matches one top card by object and the OTHER top card by color.
@@ -136,26 +136,22 @@ targets = {
 
 # TRIAL LIST
 def correct_key(game, target):
-    """Which key is right for this card. Shape game: A is left, B is right. Color game: swapped.
-    The analysis does not recompute it; it reads the saved correct_key column."""
     if game == 'shape':
         return LEFT_KEY if target == 'A' else RIGHT_KEY
     return RIGHT_KEY if target == 'A' else LEFT_KEY
 
-def make_trials(game, n):
-    """Half A targets, half B targets. game is 'shape' or 'color'."""
+def make_trials(game, n): #Half A targets, half B targets. game is 'shape' or 'color'
     trials = []
     for i in range(n):
         target = 'A' if i % 2 == 0 else 'B'
         trials.append({'game': game, 'target': target, 'correct_key': correct_key(game, target)})
     if SHUFFLE:
         random.shuffle(trials)
-    for number, trial in enumerate(trials, start=1):   # trial number inside this block, after shuffling
+    for number, trial in enumerate(trials, start=1):  # trial number inside this block, after shuffling
         trial['trial'] = number
     return trials
 
 # HELPER FUNCTIONS
-
 def save_data():
     pd.DataFrame(data_rows).to_csv(data_file, index=False)
 
@@ -164,8 +160,7 @@ def quit_experiment():
     win.close()
     core.quit()
 
-def show_text(text, keys=('space',)):
-    """Show a message and wait for one of the keys. Returns the key pressed."""
+def show_text(text, keys=('space',)): #Show a message and wait for one of the keys. Returns the key pressed
     message.text = text
     message.draw()
     win.flip()
@@ -178,8 +173,7 @@ def draw_cards():
     left_card.draw()
     right_card.draw()
 
-def fly(card, key, text=None):
-    #"""Move the card to the left or right top card (1 second)."""
+def fly(card, key, text=None):#moves the card to the left or right top card
     end_x = -200 if key == LEFT_KEY else 200
     for step in range(1, 7):
         x = end_x * step / 6
@@ -255,11 +249,11 @@ def run_trial(trial, block, feedback):
 def step_1_welcome():
     show_text('Welcome to the card game!\n\n'
               'Press ' + LEFT_KEY.upper() + ' for the LEFT card and '
-              + RIGHT_KEY.upper() + ' for the RIGHT card.\n\nPress SPACE to start.')
+              + RIGHT_KEY.upper() + ' for the RIGHT card.\n\nPress SPACE to begin.')
 
 def step_2_practice():
     """Shape game with feedback, until 2 correct in a row (max 10 trials)."""
-    show_text('Shape game!\nPut each card with the SAME OBJECT.\n\nPress SPACE.')
+    show_text('Shape game!\n\nPut each card with the SAME OBJECT.\n\nPress SPACE.')
     in_a_row = 0
     for trial in make_trials('shape', 10):
         if run_trial(trial, 'practice', feedback=True):
@@ -271,24 +265,24 @@ def step_2_practice():
 
 def step_3_shape_game():
     """Shape game, no feedback."""
-    show_text('Now for real!\nGo as fast as you can.\n\nPress SPACE.')
+    show_text('Now for real!\n\nGo as fast as you can.\n\nPress SPACE to begin.')
     for trial in make_trials('shape', N_TRIALS):
         run_trial(trial, 'shape', feedback=False)
 
 def step_4_color_game():
     """Switch to the color game, no feedback."""
-    show_text('Well done!\n\nNow we play the COLOR game.\n'
-              'Put each card with the SAME COLOR.\n\nPress SPACE.')
+    show_text('Well done!\n\nNow we play the COLOR game.\n\n'
+              'Put each card with the SAME COLOR.\n\nPress SPACE to begin.')
     for trial in make_trials('color', N_TRIALS):
         run_trial(trial, 'color', feedback=False)
 
 def step_5_caregiver_questions():
     questions = {
         'cg_pressed_self': 'Did the child press the keys by themselves?',
-        'cg_helped_switch': 'Did you help the child when switching to the color game?',
+        'cg_helped_switch': 'Did you help the child (provided ongoing guidance) when switching to the color game?',
     }
     for col_name, question_text in questions.items():
-        answer = show_text('Caregiver:\n' + question_text + '\n\nY = yes     N = no',
+        answer = show_text('Caregiver:\n' + question_text + '\n\nY = Yes     N = No',
                            keys=('y', 'n'))
         caregiver_answers[col_name] = answer
 
@@ -298,11 +292,11 @@ def step_5_caregiver_questions():
 
 def step_6_seeya():
     show_text('Thank you!\n\nPress SPACE to finish.')
-    for row in data_rows:          # mark the session as finished (empty = it was stopped early)
+    for row in data_rows: # mark the session as finished (empty = it was stopped early)
         row['session_complete'] = 1
     save_data()
 
-# RUN THE STUDY - the order of the steps is set here
+# RUN THE STUDY
 step_1_welcome()
 step_2_practice()
 step_3_shape_game()
@@ -322,13 +316,11 @@ all_files = sorted(folder_path.glob("*.csv"))
 def load(file):
     return pd.read_csv(file).assign(source_file=file.name)
 
-if not output_file.exists():
-    # No master yet: build it from every file
+if not output_file.exists(): # No master yet: build it from every file
     new_files = all_files
     dccs_data = pd.DataFrame()
     print("No dccs_data file found. Creating it.")
-else:
-    # Master exists: find files that aren't in it yet
+else: # Master exists: find files that aren't in it yet
     dccs_data = pd.read_csv(output_file)
     already_merged = set(dccs_data["source_file"].unique())
     new_files = [f for f in all_files if f.name not in already_merged]

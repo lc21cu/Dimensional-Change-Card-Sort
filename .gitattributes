@@ -1,0 +1,2 @@
+*.ipynb linguist-detectable=false
+#added to ensure python remain primary language of github filing

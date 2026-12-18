@@ -308,10 +308,12 @@ dccs-project/
 **Privacy.** The data files contain only `sub-NNN` IDs. `data/`, `merged_data/`, `results/`, `private_key/` and every real data file stay on the computer that ran the experiment and should never be uploaded back into github. No data file is included in the repository: the figures in `sample/figures/` were made from a simulated data set that contains no real participants.
 
 **Limitations.**
-- Age is known only to the month (birth day is not collected).
-- There is no fixation cross. The 1.0 s display of the sorting cards before each target is used instead.
+- Age is known only to the month (birth day is not collected). 
+- There is no fixation cross. The 1.0 s display of the sorting cards before each target is used instead. A fixation cross could be added but was not put in this code since the design of the original experiment does not include such a component. 
 - With 6 trials per phase, a child's accuracy can only take 7 values, so pass/fail is the more reliable outcome than accuracy.
-- Fast responding on a keyboard is hard for the youngest children, so reaction times are noisy and the `cg_pressed_self` answer matters when deciding whether to trust them.
+- Fast responding on a keyboard is hard for the youngest children, so reaction times are noisy and the `cg_pressed_self` answer matters when deciding whether to trust them. A possible improvement would be utilizing a monitor that has touch screen capacity, however additional code would be required. 
+- A counterbalance attempt would deviate from the design this experiment is modeled after. If counterbalance were to be added, it could be demonstrated by switching whether the game types for pre and post switch. In other words, half of the participants would have the color game in the pre-switch and the other half would have the shape game. Additionally, thought would need to be given to whether the practice blocks should follow the pre-switch game or remain as the shape game regardless.
+- The possibility to add sounds and other helpful sensory input could be included as later variables to access what level of priming/prompting could possibly alter the results within age bands.
 
 ---
 

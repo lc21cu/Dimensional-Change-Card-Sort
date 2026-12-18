@@ -237,10 +237,7 @@ Upload only the task's data files (they contain `sub-NNN` IDs). **Never upload `
 
 | You run | Results are saved in |
 |---|---|
-| the script on the task's real data | `results/`: `results/figures/`, `results/dccs_cleaned_data.csv`, `results/dccs_child_summary.csv` (made automatically, next to `data/` and `merged_data/`) |
-| the script on a named file (`USE_FILE`), e.g. `some_folder/my_data.csv` | that file's folder, e.g. `some_folder/figures/`, `some_folder/dccs_cleaned_data.csv` |
-
-So results from a named file stay in that file's folder and never mix with results from the task's real data, and neither mixes with the raw task files in `data/`.
+| the script on the task's real data | `results/`: `results/figures/`, `results/dccs_cleaned_data.csv`, `results/dccs_child_summary.csv` (made automatically, next to `data/` and `merged_data/`) 
 
 | File (in `results/`, or in the named file's folder) | What it is |
 |---|---|
@@ -252,15 +249,7 @@ So results from a named file stay in that file's folder and never mix with resul
 | `dccs_child_summary.csv` | One row per child |
 | `dccs_cleaning_log.csv` | **Notebook only.** Every cleaning decision with the numbers from the run (values out of range, time-outs, practice trials, excluded children, outliers, transformations, derived variables) |
 
-(For a named file, the same files are written next to it. In the notebook, the files are saved in a `results/` folder in Colab's file panel and the last cell downloads them.)
-
-### Figures from simulated data
-
-The figures in the Results section (saved in `sample/figures/`) were made from a **simulated** data set of 60 children aged 3 to 5 (894 rows) in the same layout as the task's merged file. The simulated file is not part of this repository.
-
-The values are **assumptions, not findings**: older children are more likely to switch to the new rule, everyone is accurate before the switch, reaction times are right-skewed and slower for younger children, and everyone is slower after the switch by an amount that shrinks with age. Results from this data set show that the code works; they must not be reported as results.
-
-The script prints, and the notebook also saves in `dccs_cleaning_log.csv`, every cleaning decision (unfinished sessions excluded, out-of-range values, time-outs) so that the cleaning can be written up.
+(For a named file, the same files are written next to it. In the notebook, the files are saved in a `results/` folder in Colab's file panel and the last cell must be run to download them locally.)
 
 ---
 
